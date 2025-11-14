@@ -18,13 +18,6 @@ func main() {
 	defer cancel()
 	scanner := scanner.NewScanner()
 	results := scanner.ScanURLs(ctx, urls)
-
-	for result := range results {
-		if result.Error != nil {
-			fmt.Printf("%s| ERROR:%v\n", result.URL, result.Error)
-		} else {
-			fmt.Printf("%s | Status: %d | Time: %v\n", result.URL, result.Status, result.Duration)
-		}
-
-	}
+	stats := fileio.ProcessResults(results)
+	fmt.Printf("Total Attemts count: %d, Failed Connections: %d,Succesed: %d\n", stats.Total, stats.Failed, stats.Success)
 }
